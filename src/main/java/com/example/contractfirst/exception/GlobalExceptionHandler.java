@@ -30,13 +30,12 @@ public class GlobalExceptionHandler {
     String traceId = UUID.randomUUID().toString();
     String message =
         ex.getBindingResult().getAllErrors().stream()
-            .map(
-                error -> {
-                  if (error instanceof FieldError fieldError) {
-                    return fieldError.getField() + ": " + fieldError.getDefaultMessage();
-                  }
-                  return error.getDefaultMessage();
-                })
+            .map(error -> {
+              if (error instanceof FieldError fieldError) {
+                return fieldError.getField() + ": " + fieldError.getDefaultMessage();
+              }
+              return error.getDefaultMessage();
+            })
             .collect(Collectors.joining(", "));
 
     log.error("Validation error [traceId={}]: {}", traceId, message);

@@ -92,7 +92,7 @@ This script will:
 **1. Build and Start Services**
 
 ```bash
-# Build JAR (with Java 21)
+# Build JAR (with Java 25)
 export JAVA_HOME=/Users/wallaceespindola/Library/Java/JavaVirtualMachines/corretto-21.0.10/Contents/Home
 mvn clean package -DskipTests
 

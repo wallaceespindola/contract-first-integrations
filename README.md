@@ -96,7 +96,7 @@ graph LR
 
 ### Prerequisites
 
-- Java 21+
+- Java 25+
 - Maven 3.8+
 - Docker & Docker Compose
 
@@ -406,8 +406,8 @@ sequenceDiagram
 
 ## 🔧 Technology Stack
 
-- **Java 21** (Stable LTS)
-- **Spring Boot 3.5.10** (Web, Data JPA, Actuator, Kafka)
+- **Java 25** (current LTS)
+- **Spring Boot 4.2** (Web MVC, Data JPA, Actuator, Kafka, Flyway)
 - **PostgreSQL 17** (Database)
 - **Apache Kafka 7.8.1** (Event streaming)
 - **Apache Avro 1.12.1** (Event serialization)
@@ -415,7 +415,7 @@ sequenceDiagram
 - **Flyway** (Database migrations)
 - **Lombok 1.18.46** (Boilerplate reduction)
 - **springdoc-openapi 2.8.1** (Swagger UI)
-- **TestContainers 1.21.4** (Integration testing)
+- **Testcontainers 2.0.5** (Integration testing)
 
 ## 📖 Further Reading
 

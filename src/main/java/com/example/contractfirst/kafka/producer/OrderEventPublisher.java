@@ -36,17 +36,16 @@ public class OrderEventPublisher {
     CompletableFuture<SendResult<String, Object>> future =
         kafkaTemplate.send(KafkaTopics.ORDER_CREATED_V1, key, event);
 
-    future.whenComplete(
-        (result, ex) -> {
-          if (ex == null) {
-            log.info(
-                "Successfully published OrderCreated: orderId={}, partition={}, offset={}",
-                key,
-                result.getRecordMetadata().partition(),
-                result.getRecordMetadata().offset());
-          } else {
-            log.error("Failed to publish OrderCreated: orderId={}", key, ex);
-          }
-        });
+    future.whenComplete((result, ex) -> {
+      if (ex == null) {
+        log.info(
+            "Successfully published OrderCreated: orderId={}, partition={}, offset={}",
+            key,
+            result.getRecordMetadata().partition(),
+            result.getRecordMetadata().offset());
+      } else {
+        log.error("Failed to publish OrderCreated: orderId={}", key, ex);
+      }
+    });
   }
 }

@@ -3,8 +3,8 @@
 APP_NAME=contract-first-integrations
 MAVEN=mvn
 
-# Set Java 21 for Maven (required for Mockito and JaCoCo compatibility)
-export JAVA_HOME=/Users/wallaceespindola/Library/Java/JavaVirtualMachines/corretto-21.0.10/Contents/Home
+# Java 25 LTS for Maven (macOS java_home; override JAVA_HOME elsewhere)
+export JAVA_HOME ?= $(shell /usr/libexec/java_home -v 25 2>/dev/null)
 
 help:
 	@echo "Available commands:"

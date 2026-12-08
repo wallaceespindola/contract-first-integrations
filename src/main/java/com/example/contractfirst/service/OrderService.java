@@ -11,8 +11,6 @@ import com.example.contractfirst.kafka.producer.OrderEventPublisher;
 import com.example.contractfirst.mapper.OrderMapper;
 import com.example.contractfirst.repository.OrderItemRepository;
 import com.example.contractfirst.repository.OrderRepository;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -22,6 +20,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Core business logic service for order management.
@@ -63,10 +63,8 @@ public class OrderService {
       if (cachedOrderId.isPresent()) {
         log.info("Idempotency hit: returning cached order {}", cachedOrderId.get());
         return getOrder(cachedOrderId.get())
-            .orElseThrow(
-                () ->
-                    new ResourceNotFoundException(
-                        "Cached order not found: " + cachedOrderId.get()));
+            .orElseThrow(() ->
+                new ResourceNotFoundException("Cached order not found: " + cachedOrderId.get()));
       }
     }
 
@@ -117,13 +115,12 @@ public class OrderService {
 
     return orderRepository
         .findById(orderId)
-        .map(
-            entity -> {
-              // Eagerly load items
-              List<OrderItemEntity> items = orderItemRepository.findByOrderId(orderId);
-              entity.setItems(items);
-              return orderMapper.toResponse(entity);
-            });
+        .map(entity -> {
+          // Eagerly load items
+          List<OrderItemEntity> items = orderItemRepository.findByOrderId(orderId);
+          entity.setItems(items);
+          return orderMapper.toResponse(entity);
+        });
   }
 
   /** Publish OrderCreated event to Kafka. */
@@ -132,12 +129,11 @@ public class OrderService {
       // Build Avro event
       List<OrderItem> avroItems =
           orderEntity.getItems().stream()
-              .map(
-                  item ->
-                      OrderItem.newBuilder()
-                          .setSku(item.getSku())
-                          .setQuantity(item.getQuantity())
-                          .build())
+              .map(item ->
+                  OrderItem.newBuilder()
+                      .setSku(item.getSku())
+                      .setQuantity(item.getQuantity())
+                      .build())
               .collect(Collectors.toList());
 
       OrderCreated event =
@@ -167,7 +163,7 @@ public class OrderService {
     try {
       String json = objectMapper.writeValueAsString(request);
       return idempotencyService.computeRequestHash(json);
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       throw new RuntimeException("Failed to serialize request", e);
     }
   }
