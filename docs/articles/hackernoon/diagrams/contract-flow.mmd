@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph C["contracts/"]
+        O["OpenAPI 3.2<br/>orders-api.v1.yaml"]
+        A["Avro<br/>OrderCreated.v1.avsc"]
+        F["Flyway<br/>V1, V2 migrations"]
+    end
+    O --> G1["CI: oasdiff<br/>no breaking changes"]
+    A --> G2["CI: Schema Registry<br/>BACKWARD check"]
+    F --> G3["Startup:<br/>validate-on-migrate"]
+    G1 --> P["Provider team<br/>builds the service"]
+    G2 --> P
+    G3 --> P
+    G1 --> Q["Consumer team<br/>builds against mocks<br/>and generated models"]
+    G2 --> Q
