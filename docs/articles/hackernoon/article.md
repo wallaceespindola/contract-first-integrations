@@ -4,7 +4,7 @@ Title: Stop Waiting on the Other Team: Contract-First on Spring Boot 4
 Canonical (first published): https://medium.com/@wallaceespindola/complete-guide-to-contract-first-integration-with-spring-boot-92d1d9caf70a
 Original on HackerNoon: No
 Category: Software Engineering
-Tags: spring boot, java, api design, openapi, kafka, microservices, software architecture, flyway
+Tags: spring boot, java, api, openapi, kafka, microservices, software architecture, flyway
 Meta description: Write the OpenAPI, Avro and Flyway contracts first and both teams build in parallel. Updated for Java 25, Spring Boot 4.2 and Jackson 3.
 tldr: Integration work stalls when one team waits for the other's code. Write the contracts first (OpenAPI for REST, Avro for Kafka, Flyway for the database), let CI guard them, and both sides build in parallel. This version runs on Java 25 and Spring Boot 4.2.
 Featured image: banner.jpg (1400x600)
