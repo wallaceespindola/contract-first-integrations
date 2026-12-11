@@ -86,7 +86,9 @@ public class OrderService {
             .map(item -> orderMapper.toEntity(orderId, item))
             .collect(Collectors.toList());
 
-    orderItemRepository.saveAll(itemEntities);
+    // Assigned ids make saveAll merge and return managed copies; keep those, or the
+    // cascade on OrderEntity.items re-persists the detached originals at flush.
+    itemEntities = orderItemRepository.saveAll(itemEntities);
     orderEntity.setItems(itemEntities);
 
     // 5. Store idempotency key
@@ -115,12 +117,9 @@ public class OrderService {
 
     return orderRepository
         .findById(orderId)
-        .map(entity -> {
-          // Eagerly load items
-          List<OrderItemEntity> items = orderItemRepository.findByOrderId(orderId);
-          entity.setItems(items);
-          return orderMapper.toResponse(entity);
-        });
+        // items is a lazy collection, loaded inside this transaction. Never replace it with
+        // setItems: it has orphanRemoval, so a flush would fail on the idempotent-replay path.
+        .map(orderMapper::toResponse);
   }
 
   /** Publish OrderCreated event to Kafka. */

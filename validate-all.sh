@@ -128,7 +128,7 @@ else
 fi
 
 # docker-compose.yml validation
-SERVICES=(postgres zookeeper kafka schema-registry app)
+SERVICES=(postgres kafka schema-registry app)
 for service in "${SERVICES[@]}"; do
     if grep -q "$service:" docker-compose.yml; then
         check_pass "Docker Compose: $service service defined"

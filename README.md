@@ -103,7 +103,7 @@ graph LR
 ### Run with Docker Compose
 
 ```bash
-# Start full stack (PostgreSQL, Kafka, Zookeeper, Schema Registry, App)
+# Start full stack (PostgreSQL, Kafka in KRaft mode, Schema Registry, App)
 make compose
 
 # Access the application
@@ -409,9 +409,9 @@ sequenceDiagram
 - **Java 25** (current LTS)
 - **Spring Boot 4.2** (Web MVC, Data JPA, Actuator, Kafka, Flyway)
 - **PostgreSQL 17** (Database)
-- **Apache Kafka 7.8.1** (Event streaming)
+- **Apache Kafka 4.x via Confluent Platform 8.4.1, KRaft mode** (Event streaming)
 - **Apache Avro 1.12.1** (Event serialization)
-- **Confluent Schema Registry 7.8.1** (Schema governance)
+- **Confluent Schema Registry 8.4.1** (Schema governance)
 - **Flyway** (Database migrations)
 - **Lombok 1.18.46** (Boilerplate reduction)
 - **springdoc-openapi 2.8.1** (Swagger UI)

@@ -76,7 +76,7 @@ This script will:
 - ✓ Check Docker is installed and running
 - ✓ Clean up previous containers
 - ✓ Build the application JAR
-- ✓ Start all services (Postgres, Zookeeper, Kafka, Schema Registry, App)
+- ✓ Start all services (Postgres, Kafka in KRaft mode, Schema Registry, App)
 - ✓ Wait for services to become healthy
 - ✓ Test health and info endpoints
 - ✓ Test Swagger UI
@@ -244,7 +244,6 @@ contract-first-app                Up (healthy) 0.0.0.0:8080->8080/tcp
 contract-first-kafka              Up (healthy) 0.0.0.0:9092-9093->9092-9093/tcp
 contract-first-postgres           Up (healthy) 0.0.0.0:5432->5432/tcp
 contract-first-schema-registry    Up (healthy) 0.0.0.0:8081->8081/tcp
-contract-first-zookeeper          Up           0.0.0.0:2181->2181/tcp
 ```
 
 ### Health Endpoint Response
@@ -362,7 +361,7 @@ docker compose up -d
 
 ```bash
 # Ensure Kafka is healthy before app starts
-docker compose up -d postgres zookeeper kafka schema-registry
+docker compose up -d postgres kafka schema-registry
 docker compose logs -f kafka
 
 # Wait for "Kafka Server started" message
@@ -390,9 +389,8 @@ SELECT * FROM flyway_schema_history;
 | Service | Image | Port | Purpose |
 |---------|-------|------|---------|
 | postgres | postgres:17-alpine | 5432 | Database |
-| zookeeper | confluentinc/cp-zookeeper:7.8.1 | 2181 | Kafka coordination |
-| kafka | confluentinc/cp-kafka:7.8.1 | 9092, 9093 | Event streaming |
-| schema-registry | confluentinc/cp-schema-registry:7.8.1 | 8081 | Avro schema management |
+| kafka | confluentinc/cp-kafka:8.4.1 | 9092 | Event streaming (KRaft, no ZooKeeper) |
+| schema-registry | confluentinc/cp-schema-registry:8.4.1 | 8081 | Avro schema management |
 | app | Built from Dockerfile | 8080 | Spring Boot application |
 
 ### Environment Variables Override

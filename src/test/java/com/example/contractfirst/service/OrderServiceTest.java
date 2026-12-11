@@ -144,7 +144,7 @@ class OrderServiceTest {
     when(idempotencyService.checkIdempotency(eq(idempotencyKey), any()))
         .thenReturn(Optional.of(cachedOrderId));
     when(orderRepository.findById(cachedOrderId)).thenReturn(Optional.of(cachedEntity));
-    when(orderItemRepository.findByOrderId(cachedOrderId)).thenReturn(List.of(itemEntity));
+    cachedEntity.getItems().add(itemEntity);
     when(orderMapper.toResponse(any(OrderEntity.class))).thenReturn(cachedResponse);
 
     // When
@@ -173,7 +173,6 @@ class OrderServiceTest {
         new OrderResponse(orderId, "CUST-123", "CREATED", List.of(), java.time.Instant.now());
 
     when(orderRepository.findById(orderId)).thenReturn(Optional.of(entity));
-    when(orderItemRepository.findByOrderId(orderId)).thenReturn(List.of());
     when(orderMapper.toResponse(any(OrderEntity.class))).thenReturn(expectedResponse);
 
     // When
@@ -184,7 +183,7 @@ class OrderServiceTest {
     assertThat(result.get().orderId()).isEqualTo(orderId);
 
     verify(orderRepository).findById(orderId);
-    verify(orderItemRepository).findByOrderId(orderId);
+    verify(orderItemRepository, never()).findByOrderId(any());
   }
 
   @Test

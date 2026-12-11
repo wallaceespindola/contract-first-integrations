@@ -18,6 +18,9 @@ import org.springframework.kafka.annotation.EnableKafka;
 public class Application {
 
   public static void main(String[] args) {
+    // Avro 1.12 refuses to (de)serialize classes outside its trusted list; trust the generated
+    // event classes. Must be set before Avro's ClassSecurityValidator loads.
+    System.setProperty("org.apache.avro.SERIALIZABLE_PACKAGES", "com.acme.events");
     SpringApplication.run(Application.class, args);
   }
 }
